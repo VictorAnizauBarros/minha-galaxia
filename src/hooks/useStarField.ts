@@ -1,20 +1,20 @@
-'use client'
+"use client";
 
-import { useMemo } from 'react'
-import type { StarPoint, ConstellationLine } from '@/types'
+import type { ConstellationLine, StarPoint } from "@/types";
+import { useMemo } from "react";
 
 function seededRandom(seed: number) {
-  let s = seed
+  let s = seed;
   return () => {
-    s = (s * 1664525 + 1013904223) & 0xffffffff
-    return (s >>> 0) / 0xffffffff
-  }
+    s = (s * 1664525 + 1013904223) & 0xffffffff;
+    return (s >>> 0) / 0xffffffff;
+  };
 }
 
 interface StarField {
-  stars: StarPoint[]
-  constellations: ConstellationLine[]
-  moonPhase: number
+  stars: StarPoint[];
+  constellations: ConstellationLine[];
+  moonPhase: number;
 }
 
 export function useStarField(
@@ -26,16 +26,20 @@ export function useStarField(
   count: number = 340,
 ): StarField {
   return useMemo(() => {
-    const seedStr = `${date ?? 'none'}${lat ?? 0}${lon ?? 0}`
-    const seed = Array.from(seedStr).reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 1)
-    const rand = seededRandom(seed)
+    const seedStr = `${date ?? "none"}${lat ?? 0}${lon ?? 0}`;
+    const seed = Array.from(seedStr).reduce(
+      (a, c) => (a * 31 + c.charCodeAt(0)) | 0,
+      1,
+    );
+    const rand = seededRandom(seed);
 
     // Stars
     const stars: StarPoint[] = Array.from({ length: count }, () => {
-      const hueRoll = rand()
-      let hue = '255,255,255'
-      if (hueRoll > 0.88) hue = '200,210,255'       // blue giant
-      else if (hueRoll > 0.82) hue = '255,220,170'  // orange giant
+      const hueRoll = rand();
+      let hue = "255,255,255";
+      if (hueRoll > 0.88)
+        hue = "200,210,255"; // blue giant
+      else if (hueRoll > 0.82) hue = "255,220,170"; // orange giant
 
       return {
         x: rand() * width,
@@ -45,27 +49,32 @@ export function useStarField(
         twinkle: rand() > 0.72,
         hue,
         delay: rand() * 3.5,
-      }
-    })
+      };
+    });
 
     // Constellations: 5 groups of connected nodes
-    const constellations: ConstellationLine[] = Array.from({ length: 5 }, () => {
-      const cx = rand() * width * 0.7 + width * 0.12
-      const cy = rand() * height * 0.7 + height * 0.12
-      const nodeCount = Math.floor(rand() * 3) + 4
-      return {
-        nodes: Array.from({ length: nodeCount }, () => ({
-          x: cx + (rand() - 0.5) * 90,
-          y: cy + (rand() - 0.5) * 90,
-        })),
-      }
-    })
+    const constellations: ConstellationLine[] = Array.from(
+      { length: 5 },
+      () => {
+        const cx = rand() * width * 0.7 + width * 0.12;
+        const cy = rand() * height * 0.7 + height * 0.12;
+        const nodeCount = Math.floor(rand() * 3) + 4;
+        return {
+          nodes: Array.from({ length: nodeCount }, () => ({
+            x: cx + (rand() - 0.5) * 90,
+            y: cy + (rand() - 0.5) * 90,
+          })),
+        };
+      },
+    );
 
     // Moon phase (approximate)
     const moonPhase = date
-      ? ((new Date(date + 'T00:00:00').getTime() / 86_400_000 - 2_451_550.1) / 29.53058) % 1
-      : 0.5
+      ? ((new Date(date + "T00:00:00").getTime() / 86_400_000 - 2_451_550.1) /
+          29.53058) %
+        1
+      : 0.5;
 
-    return { stars, constellations, moonPhase: Math.abs(moonPhase) }
-  }, [date, lat, lon, width, height, count])
+    return { stars, constellations, moonPhase: Math.abs(moonPhase) };
+  }, [date, lat, lon, width, height, count]);
 }
