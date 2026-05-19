@@ -27,7 +27,7 @@ export function useStarField(
 ): StarField {
   return useMemo(() => {
     const seedStr = `${date ?? 'none'}${lat ?? 0}${lon ?? 0}`
-    const seed = [...seedStr].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 1)
+    const seed = Array.from(seedStr).reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 1)
     const rand = seededRandom(seed)
 
     // Stars
