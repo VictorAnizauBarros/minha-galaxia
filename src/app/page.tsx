@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { BackgroundStars } from "@/components/BackgroundStars";
 import { HeroSection } from "@/components/HeroSection";
 import { LocationInput } from "@/components/LocationInput";
 import { StarDisplay } from "@/components/StarDisplay";
-import { BackgroundStars } from "@/components/BackgroundStars";
 import type { Location } from "@/types";
+import { AnimatePresence, motion } from "framer-motion";
+import { useCallback, useState } from "react";
 
 // ── DateInput (inline, small enough) ─────────────────────────────────────────
 function DateInput({
@@ -27,7 +27,7 @@ function DateInput({
         value={value}
         max={today}
         onChange={(e) => onChange(e.target.value)}
-        className="violet-input w-full rounded-xl px-4 py-3 text-sm font-sans"
+        className="violet-input w-full max-w-[240px] rounded-xl px-4 py-3 text-sm font-sans"
       />
     </div>
   );

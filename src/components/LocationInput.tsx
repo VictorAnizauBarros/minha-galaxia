@@ -134,38 +134,36 @@ export function LocationInput({ onLocationSet }: LocationInputProps) {
         Localização
       </label>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="flex gap-2">
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           placeholder="Ex: São Paulo, Paris, Tokyo…"
-          className="violet-input min-w-0 flex-1 rounded-xl px-4 py-3 text-sm font-sans"
+          className="violet-input flex-1 rounded-xl px-4 py-3 text-sm font-sans"
         />
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:w-auto w-full">
-          <button
-            onClick={handleSearch}
-            disabled={loading}
-            className="btn-galaxy w-full sm:w-auto rounded-xl px-4 py-3 text-white font-sans text-base disabled:opacity-60 disabled:cursor-not-allowed"
-            aria-label="Buscar localização"
-          >
-            {loading ? (
-              <span className="inline-block animate-spin-slow">✦</span>
-            ) : (
-              "🔍"
-            )}
-          </button>
-          <button
-            onClick={handleGPS}
-            disabled={loading}
-            className="w-full sm:w-auto rounded-xl px-3.5 py-3 text-violet-300/80 text-base border border-violet-500/30 bg-violet-500/10 hover:bg-violet-500/20 transition-colors disabled:opacity-50"
-            aria-label="Usar minha localização GPS"
-            title="Usar localização atual"
-          >
-            📍
-          </button>
-        </div>
+        <button
+          onClick={handleSearch}
+          disabled={loading}
+          className="btn-galaxy rounded-xl px-4 py-3 text-white font-sans text-base disabled:opacity-60 disabled:cursor-not-allowed"
+          aria-label="Buscar localização"
+        >
+          {loading ? (
+            <span className="inline-block animate-spin-slow">✦</span>
+          ) : (
+            "🔍"
+          )}
+        </button>
+        <button
+          onClick={handleGPS}
+          disabled={loading}
+          className="rounded-xl px-3.5 py-3 text-violet-300/80 text-base border border-violet-500/30 bg-violet-500/10 hover:bg-violet-500/20 transition-colors disabled:opacity-50"
+          aria-label="Usar minha localização GPS"
+          title="Usar localização atual"
+        >
+          📍
+        </button>
       </div>
 
       <AnimatePresence mode="wait">
