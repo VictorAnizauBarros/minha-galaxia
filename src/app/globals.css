@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Galaxy CSS Variables ─────────────────────────────────── */
+:root {
+  --galaxy-void: #000008;
+  --galaxy-deep: #060315;
+  --galaxy-nebula: #0d0a2e;
+  --violet: rgba(139, 92, 246, 1);
+  --violet-dim: rgba(139, 92, 246, 0.3);
+  --violet-glow: rgba(139, 92, 246, 0.15);
+  --star-white: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--galaxy-void);
+  color: #e0d7ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-quicksand), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-rubik), system-ui, sans-serif;
+}
+
+/* ── Custom Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--galaxy-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--violet-dim);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet);
+}
+
+/* ── Date input calendar icon ─────────────────────────────── */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7) sepia(1) hue-rotate(220deg) brightness(1.2);
+  cursor: pointer;
+}
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* ── Keyframes ────────────────────────────────────────────── */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.15;
+    transform: scale(0.5);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes orbit-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.25;
+  }
+}
+
+@keyframes star-appear {
+  from {
+    opacity: 0;
+    transform: scale(0) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes nebula-drift {
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+  33% {
+    transform: scale(1.08) translate(2%, 1%);
+  }
+  66% {
+    transform: scale(0.96) translate(-1%, 2%);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Utility Classes ──────────────────────────────────────── */
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+.animate-shimmer {
+  animation: shimmer 4s linear infinite;
+}
+.animate-fade-up {
+  animation: fadeUp 0.8s ease both;
+}
+.animate-scale-in {
+  animation: scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+.animate-nebula {
+  animation: nebula-drift 12s ease-in-out infinite;
+}
+
+/* Glow ring around circle */
+.glow-ring-1 {
+  animation: orbit-pulse 2s ease-in-out infinite;
+}
+.glow-ring-2 {
+  animation: orbit-pulse 3s ease-in-out infinite 0.4s;
+}
+.glow-ring-3 {
+  animation: orbit-pulse 4s ease-in-out infinite 0.8s;
+}
+
+/* Star text shimmer */
+.text-galaxy-shimmer {
+  background: linear-gradient(135deg, #c4b5fd 0%, #818cf8 40%, #38bdf8 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  box-shadow:
+    0 20px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Violet input focus */
+.violet-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: rgba(220, 210, 255, 0.95);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.violet-input:focus {
+  border-color: rgba(139, 92, 246, 0.7);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+  outline: none;
+}
+
+/* Star circle border */
+.star-circle-border {
+  border: 2px solid rgba(139, 92, 246, 0.7);
+  box-shadow:
+    0 0 40px rgba(139, 92, 246, 0.4),
+    0 0 80px rgba(99, 56, 220, 0.2),
+    inset 0 0 60px rgba(0, 0, 10, 0.8);
+}
+
+/* Primary button */
+.btn-galaxy {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 50%, #0ea5e9 100%);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.5);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.btn-galaxy:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(124, 58, 237, 0.65);
+}
+.btn-galaxy:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-galaxy:disabled {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+  cursor: not-allowed;
+}
